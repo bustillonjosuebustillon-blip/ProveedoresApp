@@ -1,0 +1,57 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ProveedoresApp.Views.ProveedorPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label
+                Text="Gestión de Proveedores"
+                FontSize="24"
+                HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Nombre"
+                   Text="{Binding Nombre}" />
+
+            <Entry Placeholder="Teléfono"
+                   Text="{Binding Telefono}" />
+
+            <Entry Placeholder="Correo"
+                   Text="{Binding Correo}" />
+
+            <Entry Placeholder="Dirección"
+                   Text="{Binding Direccion}" />
+
+            <Button Text="Agregar"
+                    Command="{Binding AgregarProveedorCommand}" />
+
+            <Button Text="Editar"
+                    Command="{Binding EditarProveedorCommand}" />
+
+            <Button Text="Eliminar"
+                    Command="{Binding EliminarProveedorCommand}" />
+
+            <CollectionView
+                ItemsSource="{Binding Proveedores}"
+                SelectionMode="Single"
+                SelectedItem="{Binding ProveedorSeleccionado}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Nombre}" />
+                                <Label Text="{Binding Empresa}" />
+                                <Label Text="{Binding Telefono}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
